@@ -1,0 +1,53 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3306/financemanager
+    username: root
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    # nicely prints the sql commands
+    properties:
+      hibernate:
+        format_sql: true
+
+  #Email configuration
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          from: ${BREVO_FROM}
+    protocol: smtp
+
+  profiles:
+    active: prod
+
+
+# default prefix of rest end points
+server:
+  servlet:
+    context-path: /api/v1.0
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+finance:
+  hub:
+    frontend:
+      url: ${FINANCE_HUB_FRONTEND_URL:http://localhost:5173} # use FINANCE_HUB_FRONTEND_URL if not found use http://localhost:5173
+
+app:
+  activation:
+    url: ${FINANCE_HUB_BACKEND_URL}
