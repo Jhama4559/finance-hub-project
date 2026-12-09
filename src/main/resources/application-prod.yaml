@@ -2,7 +2,10 @@
 #that's how it generates the tables and all in the postgresql in Dbeaver
 spring:
   datasource:
-    url: jdbc:postgresql://dpg-dcbsfcmq1p3s73bnvhcg-a.singapore-postgres.render.com/financehub_wqs1
-    username: financehub_wqs1_user
-    password: jNE81xTTqyB0vwanKsVmSJS3iZWUG3KT
-
+    url: ${SPRING_DATASOURCE_URL}         # CHANGED: no hardcoded values
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
